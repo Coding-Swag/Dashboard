@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS grid</title>
+</head>\
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main {
+        display: grid;
+        height: 100vh;
+        grid-template-columns: 200px 1fr;
+        /* background-color: pink; */
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            " header header"
+            "sidebar maincontent"
+            "sidebar footer";
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .header {
+        grid-area: header;
+        background-color: green;
+        padding: 10px;
+        border-radius: 13px;
+        display: grid;
+        grid-template-columns: auto 1fr 50px;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .searchbar input {
+        width: 50%;
+        border-radius: 7px;
+        padding: 10px;
+        border: none;
+        max-width: 550px;
+        gap: 10px;
+
+    }
+
+    .sidebar {
+        grid-area: sidebar;
+        background-color: rgb(86, 58, 2);
+        border-radius: 10px;
+        border: 1px solid black;
+        padding: 10px;
+        color: white;
+        text-align: center;
+
+    }
+
+    .sidebar nav ul {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        list-style: none;
+    }
+
+    .sidebar nav ul li {
+        margin: 0;
+    }
+
+    .sidebar nav ul li a {
+        color: white;
+        text-decoration: none;
+        padding: 8px;
+        display: block;
+    }
+
+    .maincontent {
+        display: grid;
+        grid-area: maincontent;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-auto-rows: minmax(150px, auto);
+        gap: 20px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-column: 1/-1;
+        gap: 20px;
+    }
+
+    .stats .cards {
+
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px black;
+
+        /* border: 1px solid black; */
+    }
+
+    .charts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-column: 1/-1;
+        gap: 15px;
+    }
+
+    .chart {
+        
+        background-color: white;
+        padding: 20px;
+        box-shadow: 0 2px 5px black;
+        gap: 15px;
+        border-radius: 10px;
+    }
+
+    .data-table {
+        grid-column: 1 / -1;
+        
+        background-color: white;
+         padding: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.523);
+        border-radius: 10px;
+    }
+
+    .data-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.29);
+    }
+
+    .footer {
+        grid-area: footer;
+        background-color: rgba(24, 1, 1, 0.836);
+        color: white;
+        text-align: center;
+        padding: 25px;
+        border-radius: 10px;
+    }
+</style>
+
+<body>
+    <div class="main">
+        <div class="header">
+            <div class="logo">Dashboard</div>
+            <div class="searchbar"><input type="text" placeholder="search..."></div>
+            <div class="userprofile">User</div>
+        </div>
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Register now</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">About us</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="maincontent">
+            <section class="stats">
+                <div class="cards">Total User : 5,648</div>
+                <div class="cards">Revenue = $6664 </div>
+                <div class="cards">Sales : $765</div>
+                <div class="cards">Active User = 654</div>
+            </section>
+            <section class="charts">
+                <div class="barchart chart">barchart</div>
+                <div class="linechart chart">linechart </div>
+            </section>
+            <section class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>ROLE</th>
+                        </tr>
+
+
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>785</td>
+                            <td>Ali</td>
+                            <td>aligh544@gmail.com</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>651</td>
+                            <td>Ahmad</td>
+                            <td>ahmadali44@gmail.com</td>
+                            <td>administer</td>
+                        </tr>
+                        <tr>
+                            <td>651</td>
+                            <td>Ahmad</td>
+                            <td>ahmadali44@gmail.com</td>
+                            <td>administer</td>
+                        </tr>
+                        <tr>
+                            <td>651</td>
+                            <td>Ahmad</td>
+                            <td>ahmadali44@gmail.com</td>
+                            <td>administer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+        <div class="footer">
+            <p> &copy; 2025 Dashboard. All rights reserved</p>
+        </div>
+    </div>
+</body>
+
+</html>
